@@ -9,6 +9,8 @@
  */
 #pragma once
 
+#include <cassert>
+
 struct Frac { long long p, q; };
 
 template<class F>

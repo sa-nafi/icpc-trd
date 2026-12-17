@@ -21,7 +21,7 @@
       ]
     },
     {
-      "name": "pdflatex-notebook",
+      "name": "pdflatex-document",
       "command": "pdflatex",
       "args": [
         "-shell-escape",
@@ -50,9 +50,9 @@
       ]
     },
     {
-      "name": "pdflatex (notebook)",
+      "name": "pdflatex (document)",
       "tools": [
-        "pdflatex-notebook"
+        "pdflatex-document"
       ]
     }
   ]

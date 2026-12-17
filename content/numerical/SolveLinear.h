@@ -9,6 +9,8 @@
  */
 #pragma once
 
+#include <cassert>
+
 int solveLinear(vector<vector<double>>& A, vector<double>& b,
 		vector<double>& x, bool uniqueOnly = false) {
 	const double eps = 1e-12;

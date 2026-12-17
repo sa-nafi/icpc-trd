@@ -1,4 +1,4 @@
-# ICPC Notebook
+# ICPC TRD
 
 This repo hosts our ICPC team reference document (forked from KACTL, [KTH](https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology)'s ICPC team reference document).
 It consists of 25 pages of copy-pasteable C++ code, for use in ICPC-style programming competitions.
@@ -15,15 +15,14 @@ If you feel that something is missing, could be cleaned up, or notice a bug, ple
 
 ## Customizing
 
-`content/main.tex` is the main file of the notebook, and can be edited to change team name, logo, syntax highlighting, etc.
+`content/main.tex` is the main file of the document, and can be edited to change team name, logo, syntax highlighting, etc.
 It imports `chapter.tex` files from each of the `content/` subdirectories, which define the contents of each chapter.
 These include source code, text and math in the form of LaTeX.
 To add/remove code from a chapter, add/remove a corresponding `\mainimport` line from the `chapter.tex` file.
 For nicer alignment you might want to insert `\hardcolumnbreak`, `\columnbreak` or `\newpage` commands,
 though this is usually only done before important contests, and not on the main branch.
-The algorithms that are not included in the pdf are left commented out in `chapter.tex`.
 
-To build the notebook, type `make main` (or `make fast`) on a \*nix machine -- this will update `main.pdf`.
+To build the document, type `make main` (or `make fast`) on a \*nix machine -- this will update `main.pdf`.
 
 Tips:
 1. Check out what's excluded by default by running `make showexcluded`.

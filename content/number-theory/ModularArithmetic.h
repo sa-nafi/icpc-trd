@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include <cassert>
 #include "euclid.h"
 
 struct Mod {

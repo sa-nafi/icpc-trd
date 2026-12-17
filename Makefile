@@ -3,7 +3,7 @@ export TEXINPUTS=.:content/tex/:
 export max_print_line = 1048576
 
 help:
-	@echo "This makefile builds the team ICPC notebook (main.pdf)"
+	@echo "This makefile builds the team ICPC TRD (main.pdf)"
 	@echo ""
 	@echo "Available commands are:"
 	@echo "	make fast		- to build main.pdf quickly (only runs LaTeX once)"

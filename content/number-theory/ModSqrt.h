@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include <cassert>
 #include "ModPow.h"
 
 long long modSqrt(long long a, long long p) {

@@ -2,10 +2,10 @@
 
 \section{Quick Guide: Primitives \& Gotchas}
 \begin{compactitem}
-	\item \textbf{Int vs Double rule:} Use exact \texttt{Point<long long>} for \texttt{onSegment}, \texttt{inPolygon}, \texttt{polygonArea2} ($2\times$ area), \texttt{closest}, \texttt{Angle} (no $(0,0)$!). Use \texttt{Point<double>} for \texttt{lineDist}, \texttt{segDist}, \texttt{lineInter}, \texttt{segInter} (fractional intersections; beware $X^3$ overflow for $|x| > 10^6$), circles, \texttt{polygonCut}, \texttt{polygonCenter}.
+	\item \textbf{Int vs Double rule:} Use exact \texttt{Point<long long>} for \texttt{onSegment}, \texttt{inPolygon}, \texttt{convexHull}, \texttt{inHull}, \texttt{polygonArea2} ($2\times$ area), \texttt{closest}, \texttt{Angle} (no $(0,0)$!). Use \texttt{Point<double>} for \texttt{lineDist}, \texttt{segDist}, \texttt{lineInter}, \texttt{segInter} (fractional intersections; beware $X^3$ overflow for $|x| > 10^6$), circles, \texttt{polygonCut}, \texttt{polygonCenter}.
 	\item \textbf{Dot \& Cross:} \texttt{a.dot(b)} $= |a||b|\cos\theta$ ($0$ if $\perp$, $>0$ acute); \texttt{a.cross(b)} $= x_a y_b - y_a x_b$; \texttt{p.cross(a, b)} $>0 \Rightarrow p\to a\to b$ turns left (CCW), $<0 \Rightarrow$ right (CW), $=0 \Rightarrow$ collinear.
 	\item \textbf{Distances \& Rotation:} \texttt{lineDist(a,b,p)} is \textbf{signed} ($+$ left of $a\to b$, $-$ right $\Rightarrow$ use \texttt{fabs}); check point on segment via \texttt{segDist < 1e-9}; \texttt{a.rotate(rad)} (CCW, $\text{rad} = \text{deg}\cdot\pi/180$); \texttt{a.perp()} ($+90^\circ$).
-	\item \textbf{Intersections \& Polygons:} \texttt{lineInter}: \texttt{\{1,pt\}} unique, \texttt{\{0,..\}} parallel, \texttt{\{-1,..\}} same line. \texttt{polygonCut(p,s,e)}: keeps \textbf{RIGHT} side ($s\to e$ cuts left away; swap $s,e$ to keep left!). \texttt{polygonArea2} \& \texttt{circlePoly}: CCW $+$, CW $-$. \texttt{tangents}: negate $r_2$ for internal tangents, $r_2=0$ for point-circle.
+	\item \textbf{Intersections \& Polygons:} \texttt{lineInter}: \texttt{\{1,pt\}} unique, \texttt{\{0,..\}} parallel, \texttt{\{-1,..\}} same line. \texttt{polygonCut(p,s,e)}: keeps \textbf{RIGHT} side ($s\to e$ cuts left away; swap $s,e$ to keep left!). \texttt{polygonArea2} \& \texttt{circlePoly}: CCW $+$, CW $-$. \texttt{inPolygon} is $O(n)$ for any simple polygon; for many queries on a convex one use \texttt{inHull} ($O(\log n)$). \texttt{tangents}: negate $r_2$ for internal tangents, $r_2=0$ for point-circle.
 	\item \textbf{3D (\texttt{Point3D}):} \texttt{cross} is normal vector ($\perp$ plane, len $=2\times\text{area}$); \texttt{unit/normal/rotate} need \texttt{Point3D<double>}.
 \end{compactitem}
 
@@ -17,7 +17,6 @@
 	\mainimport{lineIntersection.h}
 	\mainimport{OnSegment.h}
 	\mainimport{linearTransformation.h}
-	% \mainimport{LineProjectionReflection.h}
 	\mainimport{Angle.h}
 
 \section{Circles}
@@ -33,13 +32,12 @@
 	\mainimport{PolygonArea.h}
 	\mainimport{PolygonCenter.h}
 	\mainimport{PolygonCut.h}
-	% \mainimport{PolygonUnion.h}
+	\mainimport{ConvexHull.h}
+	\mainimport{PointInsideHull.h}
 	\mainimport{LineHullIntersection.h}
 
 \section{Misc. Point Set Problems}
 	\mainimport{ClosestPair.h}
-	% \mainimport{ManhattanMST.h}
-	% \mainimport{DelaunayTriangulation.h}
 
 \section{3D}
 	\mainimport{PolyhedronVolume.h}

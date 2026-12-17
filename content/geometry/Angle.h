@@ -8,6 +8,8 @@
  */
 #pragma once
 
+#include <cassert>
+
 struct Angle {
 	int x, y, t;
 	Angle(int x, int y, int t = 0) : x(x), y(y), t(t) {}

@@ -8,6 +8,7 @@
  */
 #pragma once
 
+#include <cassert>
 #include "Point.h"
 
 pair<Point<long long>, Point<long long>> closest(
