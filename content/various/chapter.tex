@@ -1,0 +1,75 @@
+\chapter{Various}
+
+\section{When to Use}
+\begin{compactitem}
+	\item \textbf{Monotonic real predicate (rate/time/geometry):} \texttt{BinarySearchReal.h} (100 fixed iters).
+	\item \textbf{Unimodal min/max (single valley/peak):} \texttt{TernarySearch.h} (\texttt{ternInt} or \texttt{ternReal}).
+	\item \textbf{Shrink huge values ($\le 10^{18}$) to $0..m-1$:} \texttt{CoordCompress.h}.
+	\item \textbf{Count pairs $i < j,\, a[i] > a[j]$ / min adj swaps:} \texttt{Inversions.h}.
+	\item \textbf{Shift all set elements by $+\Delta$ in $O(1)$:} \texttt{VeniceSet.h}.
+	\item \textbf{Circle elimination survivor:} \texttt{Josephus.h} ($O(n)$ or $O(k \log n)$).
+	\item \textbf{Cycle start \& length in $x_{i+1}=f(x_i)$ ($O(1)$ mem):} \texttt{FloydCycle.h}.
+\end{compactitem}
+
+\section{Search}
+	\subsection{Integer Binary Search \& Tricks}
+	\begin{compactitem}
+		\item \textbf{First true in $[l, r]$:} \texttt{mid = l + (r-l)/2; if (ok(mid)) r = mid; else l = mid+1;}
+		\item \textbf{Last true in $[l, r]$:} \texttt{mid = l + (r-l+1)/2; if (ok(mid)) l = mid; else r = mid-1;}
+		\item \textbf{2D Difference Array ($+v$ on $[r_1..r_2]\times[c_1..c_2]$):} \texttt{d[r1][c1]+=v; d[r1][c2+1]-=v; d[r2+1][c1]-=v; d[r2+1][c2+1]+=v;} then 2D prefix sums.
+		\item \textbf{Meet-in-the-Middle ($N \le 40$):} Split into two $N/2$ halves ($\le 2^{20}$ states each), sort second half, and binary search / two-pointer pairs.
+	\end{compactitem}
+	\mainimport{BinarySearchReal.h}
+	\mainimport{TernarySearch.h}
+
+\section{Intervals \& Sets}
+	\mainimport{IntervalContainer.h}
+	\mainimport{VeniceSet.h}
+
+\section{Misc. algorithms}
+	\mainimport{CoordCompress.h}
+	\mainimport{Inversions.h}
+	\mainimport{Josephus.h}
+	\mainimport{FloydCycle.h}
+
+\section{Debugging tricks}
+	\begin{itemize}
+		\item \verb@signal(SIGSEGV, [](int) { _Exit(0); });@ converts segfaults into Wrong Answers.
+			Similarly one can catch SIGABRT (assertion failures) and SIGFPE (zero divisions).
+			\verb@_GLIBCXX_DEBUG@ failures generate SIGABRT (or SIGSEGV on gcc 5.4.0 apparently).
+		\item \verb@feenableexcept(29);@ kills the program on NaNs (\texttt 1), 0-divs (\texttt 4), infinities (\texttt 8) and denormals (\texttt{16}).
+	\end{itemize}
+
+\section{Optimization tricks}
+	\verb@__builtin_ia32_ldmxcsr(40896);@ disables denormals (which make floats 20x slower near their minimum value).
+	\subsection{Bit hacks}
+		\begin{itemize}
+			\item \verb@x & -x@ is the least bit in \texttt{x}.
+			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ loops over all subset masks of \texttt{m} (except \texttt{m} itself).
+			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
+			\item \verb@rep(b,0,K) rep(i,0,(1 << K))@ \\ \verb@  if (i & 1 << b) D[i] += D[i^(1 << b)];@ computes all sums of subsets.
+		\end{itemize}
+	\subsection{Pragmas}
+		\begin{itemize}
+			\item \lstinline{#pragma GCC optimize ("Ofast")} will make GCC auto-vectorize loops and optimizes floating points better.
+			\item \lstinline{#pragma GCC target ("avx2")} can double performance of vectorized code, but causes crashes on old machines.
+			\item \lstinline{#pragma GCC optimize ("trapv")} kills the program on integer overflows (but is really slow).
+		\end{itemize}
+	\mainimport{Bitset.h}
+	\mainimport{FastMod.h}
+	% \mainimport{Unrolling.h}
+
+\section{Math Symbols Guide}
+	Example: $n = 12 = 2^2 \cdot 3^1$ (divisors: $1,2,3,4,6,12$).
+	\begin{compactitem}
+		\item \textbf{$\sum$ / $\prod$:} sum loop (\texttt{+=}) / product loop (\texttt{*=}). $\sum_{d \mid n}$ loops over all divisors $d$ of $n$; $n = \prod_{i=1}^k p_i^{e_i}$ is prime factorization.
+		\item \textbf{$a \mid b$ / $p \nmid a$:} $a$ divides $b$ (\texttt{b \% a == 0}) / $p$ does not divide $a$ (\texttt{a \% p != 0}).
+		\item \textbf{$a \equiv b \pmod m$:} same remainder mod $m$ (\texttt{(a\%m+m)\%m == (b\%m+m)\%m}).
+		\item \textbf{$a^{-1} \bmod m$:} modular inverse $x$ with $(a \cdot x) \bmod m = 1$ (not $1/a$).
+		\item \textbf{$\gcd(a,b)=1$ / $m \bot n$:} $a, b$ are coprime (no common factor $> 1$).
+		\item \textbf{$k \in \mathbb{Z}$ / iff / $\Rightarrow$ / $\lfloor x \rfloor$:} integer $k$ / if and only if / implies / floor. $\mathbb{Z}_n^\times$: $\{1 \le k < n : \gcd(k,n)=1\}$.
+		\item \textbf{$\omega(n)$ / $\Omega(n)$:} distinct prime factors ($\omega(12)=2$) / total primes with exponents ($\Omega(12)=2+1=3$).
+		\item \textbf{$\sigma_0(n), d(n)$:} divisor count ($d(12)=6$).
+		\item \textbf{$\sigma_1(n)$ / $\sigma_x(n)$:} sum of divisors ($\sigma_1(12)=28$) / sum of $d^x$.
+		\item \textbf{$\phi(n)$:} count of $1 \le k \le n$ with $\gcd(k,n)=1$ ($\phi(12)=4$).
+	\end{compactitem}

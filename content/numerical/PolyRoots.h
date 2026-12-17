@@ -1,0 +1,36 @@
+/**
+ * Author: Shariar Abdullah Nafi
+ * Source: KACTL (Per Austrin)
+ * Description: Finds real roots of $p$ in $[xmin, xmax]$ (even
+ * multiplicity roots appear twice; non-zero leading coeff).
+ * Usage: auto r = polyRoots({{2, -3, 1}}, -1e9, 1e9); // 1, 2
+ * Time: O(n^2 \log(1/\epsilon))
+ */
+#pragma once
+
+#include "Polynomial.h"
+
+vector<double> polyRoots(Poly p, double xmin, double xmax) {
+	if (p.a.size() < 2) return {};
+	if (p.a.size() == 2) return {-p.a[0] / p.a[1]};
+	vector<double> ret;
+	Poly der = p;
+	der.diff();
+	auto dr = polyRoots(der, xmin, xmax);
+	dr.push_back(xmin - 1);
+	dr.push_back(xmax + 1);
+	sort(dr.begin(), dr.end());
+	for (int i = 0; i + 1 < (int)dr.size(); i++) {
+		double l = dr[i], h = dr[i + 1];
+		bool sign = p(l) > 0;
+		if (sign ^ (p(h) > 0)) {
+			for (int it = 0; it < 60; it++) {
+				double m = (l + h) / 2, f = p(m);
+				if ((f <= 0) ^ sign) l = m;
+				else h = m;
+			}
+			ret.push_back((l + h) / 2);
+		}
+	}
+	return ret;
+}

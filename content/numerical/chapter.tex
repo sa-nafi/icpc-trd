@@ -1,0 +1,27 @@
+\chapter{Numerical}
+
+\section{When to Use}
+\begin{compactitem}
+	\item \textbf{Linear system $Ax=b$ / Expected Value DP with cycles:} \texttt{SolveLinear.h} (pass \texttt{uniqueOnly=true} for \texttt{NaN} on free vars; $O(n^2 m)$).
+	\item \textbf{1D chain recurrence ($a_i = b_i a_{i-1} + c_i a_{i+1} + d_i$):} \texttt{Tridiagonal.h} ($O(n)$).
+	\item \textbf{Determinant (Matrix-Tree theorem) / Inverse:} \texttt{Determinant.h} / \texttt{MatrixInverse.h} ($O(n^3)$).
+	\item \textbf{Fit degree $n-1$ poly / guess formula:} \texttt{PolyInterpolate.h} ($O(n^2)$).
+	\item \textbf{Polynomial real roots / $\int_a^b f(x)\,dx$:} \texttt{PolyRoots.h} / \texttt{Integrate.h} (\texttt{IntegrateAdaptive.h} for peaked curves).
+\end{compactitem}
+
+\section{Polynomials and recurrences}
+  \mainimport{Polynomial.h}
+  \mainimport{PolyRoots.h}
+  \mainimport{PolyInterpolate.h}
+
+\section{Optimization}
+  \mainimport{Integrate.h}
+  \mainimport{IntegrateAdaptive.h}
+
+\section{Matrices}
+  \mainimport{Determinant.h}
+  \mainimport{SolveLinear.h}
+  % \mainimport{SolveLinear2.h}
+  \mainimport{MatrixInverse.h}
+  % \mainimport{MatrixInverse-mod.h}
+  \mainimport{Tridiagonal.h}

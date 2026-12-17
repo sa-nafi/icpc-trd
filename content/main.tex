@@ -1,0 +1,34 @@
+\documentclass[9pt, a4paper, notitlepage]{extreport}
+\usepackage{mainpkg}
+\maincontentdir{content}
+
+\university{DIU}{Daffodil International University}{content/diu}
+\team{DIU\_AlmostThere}{Shariar Abdullah Nafi, Pranto Gazi Siam, Ratul Islam}
+% \contest{ACM-ICPC World Finals 2017}{May 24, 2017}
+\contest{\ }{\today}
+% \enablecolors
+
+\begin{document}
+	\maketeampage
+	% Small header on the first page:
+	% \maketitle{``One Last Time'' Edition}{\today}
+	\begin{multicols*}{3}
+	% \raggedcolumns
+	\thispagestyle{fancy}
+	% Table of contents, without subsections:
+	\setcounter{tocdepth}{0}
+	\tableofcontents
+
+	\mainchapter{contest}
+	\mainchapter{math}
+	\mainchapter{data-structures}
+	\mainchapter{numerical}
+	\mainchapter{number-theory}
+	\mainchapter{combinatorial}
+	\mainchapter{graph}
+	\mainchapter{geometry}
+	\mainchapter{strings}
+	\mainchapter{dp}
+	\mainchapter{various}
+	\end{multicols*}
+\end{document}

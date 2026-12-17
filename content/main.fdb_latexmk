@@ -1,0 +1,20 @@
+# Fdb version 4
+["pdflatex"] 1797250396.60779 "/home/acm/Documents/icpc-notebook/content/main.tex" "main.pdf" "main" 1797250396.75395 2
+  "/etc/texmf/web2c/texmf.cnf" 1797202794.0704 475 c0e671620eb5563b2130f56340a5fde8 ""
+  "/home/acm/Documents/icpc-notebook/content/main.tex" 1797250396.02903 931 81993defc9422e3e9d27386fde58136d ""
+  "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr9.tfm" 1136768653 1292 6b21b9c2c7bebb38aa2273f7ca0fb3af ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/exscale.sty" 1705352648 2581 8e0df574a0fdf7d67e300be743ad323e ""
+  "/usr/share/texlive/texmf-dist/tex/latex/extsizes/extreport.cls" 1137110130 23786 cbd79291aa0922c48a73753b97cabb5f ""
+  "/usr/share/texlive/texmf-dist/tex/latex/extsizes/size9.clo" 1137110130 6172 b9daf86befd6903b2699dddbd6fb97c1 ""
+  "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
+  "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797202825 6800792 f820164417de859fa6b6f81011f975a2 ""
+  "main.aux" 1797250396.60704 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "main.tex" 1797250396.02903 931 81993defc9422e3e9d27386fde58136d ""
+  "mainpkg.sty" 0 -1 0 ""
+  (generated)
+  "main.aux"
+  "main.log"
+  "main.pdf"
+  (rewritten before read)

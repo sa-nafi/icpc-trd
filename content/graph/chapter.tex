@@ -1,0 +1,43 @@
+\chapter{Graph}
+
+\section{Fundamentals}
+	\mainimport{DFS.h}
+	\mainimport{BFS.h}
+	\mainimport{Bipartite.h}
+	\mainimport{Dijkstra.h}
+	\mainimport{BellmanFord.h}
+	\mainimport{FloydWarshall.h}
+	\mainimport{TopoSort.h}
+	\mainimport{CycleDirected.h}
+	\mainimport{CycleUndirected.h}
+
+\section{DFS algorithms}
+	\mainimport{SCC.h}
+	\mainimport{TwoSAT.h}
+	\mainimport{ArticulationPoints.h}
+	\mainimport{Bridges.h}
+	% \mainimport{BiconnectedComponents.h}
+	\mainimport{EulerWalk.h}
+
+\section{Coloring}
+	\mainimport{EdgeColoring.h}
+
+\section{Trees}
+	\mainimport{TreeDiameter.h}
+	\mainimport{BinaryLifting.h}
+	\mainimport{EulerTour.h}
+	\mainimport{TreeDP.h}
+	% \mainimport{LCA.h}
+	\mainimport{Kruskal.h}
+	\mainimport{Prim.h}
+	\mainimport{DirectedMST.h}
+
+\section{Math}
+	\subsection{Number of Spanning Trees}
+		% I.e. matrix-tree theorem.
+		% Source: https://en.wikipedia.org/wiki/Kirchhoff%27s_theorem
+		% Test: stress-tests/graph/matrix-tree.cpp
+		Create an $N\times N$ matrix \texttt{mat}, and for each edge $a \rightarrow b \in G$, do
+		\texttt{mat[a][b]--, mat[b][b]++} (and \texttt{mat[b][a]--, mat[a][a]++} if $G$ is undirected).
+		Remove the $i$th row and column and take the determinant; this yields the number of directed spanning trees rooted at $i$
+		(if $G$ is undirected, remove any row/column).

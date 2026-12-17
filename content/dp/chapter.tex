@@ -1,0 +1,30 @@
+\chapter{Dynamic programming}
+
+\section{When to Use}
+\begin{compactitem}
+	\item \textbf{Subset / Weight constraints:} \texttt{Knapsack.h}, \texttt{FastKnapsack.h}, \texttt{CoinChange.h}, \texttt{SubsetSum.h}.
+	\item \textbf{Sequence / String DP:} \texttt{LIS.h} ($O(N \log N)$), \texttt{LCS.h}, \texttt{EditDistance.h}.
+	\item \textbf{Grid binary rectangle:} \texttt{MaxRectangle.h}.
+	\item \textbf{Count integers in $[L, R]$ ($R \le 10^{18}$):} \texttt{DigitDP.h}.
+	\item \textbf{Merge contiguous ranges $[l..r]$ ($N \le 500$):} \texttt{MCM.h}.
+	\item \textbf{Subsets of $N \le 20$ elements:} \texttt{BitmaskDP.h} (TSP, SOS DP, submasks).
+	\item \textbf{Monotonic split point optimization:} \texttt{DivideAndConquerDP.h}.
+\end{compactitem}
+
+\section{Knapsack \& Subset}
+	\mainimport{Knapsack.h}
+	\mainimport{FastKnapsack.h}
+	\mainimport{CoinChange.h}
+	\mainimport{SubsetSum.h}
+
+\section{Sequences \& Grids}
+	\mainimport{LIS.h}
+	\mainimport{LCS.h}
+	\mainimport{EditDistance.h}
+	\mainimport{MaxRectangle.h}
+
+\section{Paradigms \& Optimizations}
+	\mainimport{DigitDP.h}
+	\mainimport{MCM.h}
+	\mainimport{BitmaskDP.h}
+	\mainimport{DivideAndConquerDP.h}

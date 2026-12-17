@@ -1,0 +1,28 @@
+\chapter{Strings}
+
+\section{When to Use}
+\begin{compactitem}
+	\item \textbf{1 pattern in 1 text / period / borders ($O(n+m)$):} \texttt{KMP.h} or \texttt{Zfunc.h}.
+	\item \textbf{$O(1)$ substring compare / binary-search LCP / palindrome hash:} \texttt{Hashing.h} (\texttt{RandHash} or \texttt{DualHash}).
+	\item \textbf{Longest Common Substring of 2 strings:} \texttt{LCS.h} (or \texttt{SuffixArray.h} for deterministic).
+	\item \textbf{Many patterns in 1 text ($O(\sum |P| + |T|)$):} \texttt{AhoCorasick.h}.
+	\item \textbf{Dictionary / prefix counts:} \texttt{Trie.h}.
+	\item \textbf{All palindromic substrings / $O(1)$ \texttt{isPal(l,r)}:} \texttt{Manacher.h}.
+	\item \textbf{Sorted suffixes / distinct substrings / K-th substring:} \texttt{SuffixArray.h} / \texttt{SuffixTree.h}.
+\end{compactitem}
+
+\section{Pattern Matching \& Hashing}
+	\mainimport{KMP.h}
+	\mainimport{Zfunc.h}
+	\mainimport{Hashing.h}
+	\mainimport{LCS.h}
+
+\section{Tries, Automata \& Palindromes}
+	\mainimport{AhoCorasick.h}
+	\mainimport{Trie.h}
+	\mainimport{Manacher.h}
+
+\section{Advanced}
+	\mainimport{MinRotation.h}
+	\mainimport{SuffixArray.h}
+	\mainimport{SuffixTree.h}

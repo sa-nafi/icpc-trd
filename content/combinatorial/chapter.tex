@@ -1,0 +1,67 @@
+\chapter{Combinatorial}
+
+\section{Permutations}
+	\subsection{Factorial}
+		\import{factorial.tex}
+		\mainimport{IntPerm.h}
+
+\section{Binomials \& Counting}
+	\mainimport{Comb.h}
+
+	\subsection{Lucas' Theorem}
+	Use when $n, r$ are huge ($\le 10^{18}$) and $p$ is a small prime ($p \le 10^6$). Write $n, r$ in base $p$:
+	$\binom{n}{r} \equiv \prod \binom{n_i}{r_i} \pmod p$.
+	\mainimport{Lucas.h}
+
+	\subsection{Legendre's Formula}
+	Finds the highest power $e$ of prime $p$ dividing $n!$: $v_p(n!) = \sum_{k \ge 1} \lfloor n/p^k \rfloor = \frac{n - s_p(n)}{p-1}$.
+	Use for trailing zeros of $n!$ ($v_5(n!)$) or $p^k \mid \binom{n}{r}$ (carries in base-$p$ addition $r + (n-r)$).
+	\mainimport{Legendre.h}
+
+	\mainimport{StarsAndBars.h}
+	\mainimport{multinomial.h}
+
+\section{Principles}
+	\subsection{Inclusion-Exclusion}
+	Use when counting elements satisfying \emph{at least one} (or \emph{none}) of $k \le 20$ conditions:
+	$|\bigcup A_i| = \sum_{\emptyset \ne S} (-1)^{|S|-1} |\bigcap_{i \in S} A_i|$.
+	\mainimport{InclusionExclusion.h}
+
+	\subsection{Pigeonhole Principle}
+	Putting $N$ items in $K$ boxes $\Rightarrow$ some box has $\ge \lceil N/K \rceil$ items ($N > K \Rightarrow$ a repeat).
+	\begin{compactitem}
+		\item \textbf{Divisible subarray:} $n+1$ prefix sums $\bmod n$ force two equal $\Rightarrow$ subarray sum $\equiv 0 \pmod n$.
+		\item \textbf{Equal remainders:} Among $m+1$ integers, two have $m \mid (a - b)$.
+		\item \textbf{Erd\H{o}s--Szekeres:} Sequence of length $> rs$ has increasing length $> r$ or decreasing $> s$.
+	\end{compactitem}
+	\mainimport{Pigeonhole.h}
+
+\section{General purpose numbers}
+	\subsection{Binomial Theorem \& Probability}
+	\begin{compactitem}
+		\item \textbf{Binomial / Pascal:} $(a+b)^n = \sum_{r=0}^n \binom{n}{r} a^{n-r} b^r$; $\binom{n}{r} = \binom{n-1}{r-1} + \binom{n-1}{r}$.
+		\item \textbf{Probability:} $0 \le P(A) \le 1$; $P(A^c) = 1 - P(A)$; $P(A \cup B) = P(A)+P(B)-P(A\cap B)$ (disjoint: $P(A\cap B)=0$).
+		\item \textbf{Conditional \& Bayes:} $P(A\mid B) = \frac{P(A\cap B)}{P(B)} = \frac{P(B\mid A)P(A)}{P(B)}$.
+		\item \textbf{Independent:} $P(A\cap B) = P(A)P(B)$; \textbf{CDF:} $F_X(x) = P(X \le x)$.
+		\item \textbf{Expected Value:} $E[X] = \sum x_i P(X=x_i)$; \textbf{Linearity:} $E[\sum X_i] = \sum E[X_i]$ (always true, even if dependent!).
+	\end{compactitem}
+
+	\subsection{Catalan numbers}
+		\[ C_n=\frac{1}{n+1}\binom{2n}{n}= \binom{2n}{n}-\binom{2n}{n+1} = \frac{(2n)!}{(n+1)!n!} \]
+		\[ C_0=1,\ C_{n+1} = \frac{2(2n+1)}{n+2}C_n,\ C_{n+1}=\sum C_iC_{n-i} \]
+		${C_n = 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796, 58786, \dots}$
+		\begin{itemize}[noitemsep]
+			\item sub-diagonal monotone paths in an $n\times n$ grid.
+			\item strings with $n$ pairs of parenthesis, correctly nested.
+			\item binary trees with with $n+1$ leaves (0 or 2 children).
+			\item ordered trees with $n+1$ vertices.
+			\item ways a convex polygon with $n+2$ sides can be cut into triangles by connecting vertices with straight lines.
+			\item permutations of $[n]$ with no 3-term increasing subseq.
+		\end{itemize}
+
+	\subsection{Game Theory (Nim \& Sprague-Grundy)}
+	\begin{compactitem}
+		\item \textbf{Normal Nim:} Second player loses iff $a_1 \oplus a_2 \oplus \dots \oplus a_k \neq 0$ ($= 0 \Rightarrow$ losing P-state).
+		\item \textbf{Mis\`ere Nim} (last mover loses): If all piles $= 1$, first wins iff $k$ is even; else identical to Normal Nim ($\oplus a_i \neq 0$).
+		\item \textbf{Sprague-Grundy:} $g(u) = \operatorname{mex}\{g(v) : u \to v\}$ ($0 \Rightarrow$ losing); independent subgames combine via XOR: $G = \bigoplus g(u_i)$.
+	\end{compactitem}

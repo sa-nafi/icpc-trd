@@ -1,0 +1,59 @@
+{
+  "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build",
+  "latex-workshop.chktex.enabled": false,
+  "latex-workshop.latex.tools": [
+    {
+      "name": "make-main",
+      "command": "make",
+      "args": [
+        "-C",
+        "%WORKSPACE_FOLDER%",
+        "main"
+      ]
+    },
+    {
+      "name": "make-fast",
+      "command": "make",
+      "args": [
+        "-C",
+        "%WORKSPACE_FOLDER%",
+        "fast"
+      ]
+    },
+    {
+      "name": "pdflatex-notebook",
+      "command": "pdflatex",
+      "args": [
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-output-directory=%WORKSPACE_FOLDER%/build",
+        "%WORKSPACE_FOLDER%/content/main.tex"
+      ],
+      "env": {
+        "TEXINPUTS": "%WORKSPACE_FOLDER%:%WORKSPACE_FOLDER%/content/tex:"
+      }
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Makefile (main)",
+      "tools": [
+        "make-main"
+      ]
+    },
+    {
+      "name": "Makefile (fast)",
+      "tools": [
+        "make-fast"
+      ]
+    },
+    {
+      "name": "pdflatex (notebook)",
+      "tools": [
+        "pdflatex-notebook"
+      ]
+    }
+  ]
+}
