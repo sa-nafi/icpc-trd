@@ -12,6 +12,8 @@ help:
 	@echo "	make veryclean		- to clean up and remove main.pdf"
 	@echo "	make test		- to run all the stress tests in stress-tests/"
 	@echo "	make test-compiles	- to test compiling all headers"
+	@echo "	make snippets		- to regenerate VS Code snippets in snippets/"
+	@echo "	make snippets-check	- to verify snippets/ is up to date with content/"
 	@echo "	make help		- to show this information"
 	@echo "	make showexcluded	- to show files that are not included in the doc"
 	@echo ""
@@ -31,7 +33,7 @@ clean:
 veryclean: clean
 	rm -f main.pdf
 
-.PHONY: help fast main clean veryclean
+.PHONY: help fast main clean veryclean snippets snippets-check
 
 build:
 	mkdir -p build/
@@ -45,3 +47,9 @@ test-compiles:
 showexcluded: build
 	grep -RoPh '^\s*\\mainimport{\K.*' content/ | sed 's/.$$//' > build/headers_included
 	find ./content -name "*.h" -o -name "*.py" -o -name "*.java" | grep -vFf build/headers_included
+
+snippets:
+	python3 scripts/generate_snippets.py
+
+snippets-check:
+	python3 scripts/generate_snippets.py --check
