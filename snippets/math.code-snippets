@@ -1,0 +1,33 @@
+{
+  "MatrixExpo": {
+    "scope": "cpp",
+    "prefix": "math-matrixexpo",
+    "body": [
+      "using Mat = vector<vector<long long>>;",
+      "",
+      "Mat matMul(const Mat& A, const Mat& B,",
+      "\t\tlong long mod = 1000000007) {",
+      "\tint r = A.size(), m = B.size(), c = B[0].size();",
+      "\tMat C(r, vector<long long>(c, 0));",
+      "\tfor (int i = 0; i < r; i++)",
+      "\t\tfor (int k = 0; k < m; k++) if (A[i][k])",
+      "\t\t\tfor (int j = 0; j < c; j++)",
+      "\t\t\t\tC[i][j] = (C[i][j] + A[i][k] * B[k][j]) % mod;",
+      "\treturn C;",
+      "}",
+      "",
+      "Mat matPow(Mat A, long long e, long long mod = 1000000007) {",
+      "\tint n = A.size();",
+      "\tMat R(n, vector<long long>(n, 0));",
+      "\tfor (int i = 0; i < n; i++) R[i][i] = 1 % mod;",
+      "\twhile (e > 0) {",
+      "\t\tif (e & 1) R = matMul(R, A, mod);",
+      "\t\tA = matMul(A, A, mod);",
+      "\t\te >>= 1;",
+      "\t}",
+      "\treturn R;",
+      "}"
+    ],
+    "description": "Matrix multiplication and binary exponentiation (A^e mod m). Use for linear recurrences (n <= 10^{18}), exact-length-L graph walks ((A^L)_{u,v}), or fixed DP. Time: O(k^3 log e). Usage: auto ans = matMul(matPow(T, n, m), base, m);"
+  }
+}

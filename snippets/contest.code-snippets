@@ -1,0 +1,29 @@
+{
+  "Int128": {
+    "scope": "cpp",
+    "prefix": "contest-int128",
+    "body": [
+      "__int128 read128() {",
+      "\t__int128 x = 0, f = 1;",
+      "\tint ch = getchar();",
+      "\twhile (ch != EOF && (ch < '0' || ch > '9')) {",
+      "\t\tif (ch == '-') f = -1;",
+      "\t\tch = getchar();",
+      "\t}",
+      "\twhile (ch >= '0' && ch <= '9') {",
+      "\t\tx = x * 10 + (ch - '0');",
+      "\t\tch = getchar();",
+      "\t}",
+      "\treturn x * f;",
+      "}",
+      "",
+      "void print128(__int128 x) {",
+      "\tunsigned __int128 u = x;",
+      "\tif (x < 0) putchar('-'), u = -u;",
+      "\tif (u > 9) print128(u / 10);",
+      "\tputchar((int)(u % 10) + '0');",
+      "}"
+    ],
+    "description": "Fast I/O for 128-bit ints (up to +/- 1.7* 10^{38}). Standard cin/cout do not support 128-bit ints. Time: O(log_{10} |x|). Usage: __int128 x = read128(); print128(x);"
+  }
+}
