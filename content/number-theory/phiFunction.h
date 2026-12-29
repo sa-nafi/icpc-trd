@@ -4,14 +4,14 @@
  * \le n$ with $\gcd(k,n)=1$. Use for $a^{\phi(m)} \equiv 1
  * \pmod m$ ($\gcd(a,m)=1$), reducing huge exponents, and
  * $\sum_{d \mid n} \phi(d) = n$.
- * Usage: long long p = phiOne(n); auto phi = phiSieve(n);
+ * Usage: ll p = phiOne(n); auto phi = phiSieve(n);
  * Time: O(sqrt(n)) single, O(N \log \log N) sieve
  */
 #pragma once
 
-long long phiOne(long long n) {
-	long long res = n;
-	for (long long p = 2; p * p <= n; p++) if (n % p == 0) {
+ll phiOne(ll n) {
+	ll res = n;
+	for (ll p = 2; p * p <= n; p++) if (n % p == 0) {
 		while (n % p == 0) n /= p;
 		res -= res / p;
 	}

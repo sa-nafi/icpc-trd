@@ -4,7 +4,7 @@
  * Description: Checks if p lies inside convex polygon l (CCW, no
  * collinear points, e.g. output of convexHull). strict=true
  * excludes the boundary. Fans triangles from l[0] + binary search.
- * Usage: bool in = inHull(hull, p); // Point<long long>
+ * Usage: bool in = inHull(hull, p); // Point<ll>
  * Time: O(\log n)
  */
 #pragma once
@@ -12,9 +12,9 @@
 #include "Point.h"
 #include "OnSegment.h"
 
-bool inHull(const vector<Point<long long>>& l,
-		Point<long long> p, bool strict = true) {
-	using P = Point<long long>;
+bool inHull(const vector<Point<ll>>& l,
+		Point<ll> p, bool strict = true) {
+	using P = Point<ll>;
 	int a = 1, b = (int)l.size() - 1, r = !strict;
 	if (l.size() < 3)
 		return r && !l.empty() && onSegment(l[0], l.back(), p);

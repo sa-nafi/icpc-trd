@@ -10,15 +10,15 @@
 #pragma once
 
 struct VeniceSet {
-	multiset<long long> s;
-	long long off = 0;
-	void insert(long long x) { s.insert(x - off); }
-	void erase(long long x) {
+	multiset<ll> s;
+	ll off = 0;
+	void insert(ll x) { s.insert(x - off); }
+	void erase(ll x) {
 		auto it = s.find(x - off);
 		if (it != s.end()) s.erase(it);
 	}
-	void addAll(long long delta) { off += delta; }
-	long long getMin() const { return *s.begin() + off; }
-	long long getMax() const { return *s.rbegin() + off; }
+	void addAll(ll delta) { off += delta; }
+	ll getMin() const { return *s.begin() + off; }
+	ll getMax() const { return *s.rbegin() + off; }
 	int size() const { return s.size(); }
 };

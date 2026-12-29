@@ -5,16 +5,16 @@
  * vertices in CCW order starting at the smallest (x, y) point.
  * Collinear edge points and duplicates are dropped; 0/1 distinct
  * points return 0/1 vertex, all-collinear returns 2 endpoints.
- * Usage: auto hull = convexHull(pts); // Point<long long>
+ * Usage: auto hull = convexHull(pts); // Point<ll>
  * Time: O(n \log n)
  */
 #pragma once
 
 #include "Point.h"
 
-vector<Point<long long>> convexHull(
-		vector<Point<long long>> pts) {
-	using P = Point<long long>;
+vector<Point<ll>> convexHull(
+		vector<Point<ll>> pts) {
+	using P = Point<ll>;
 	if (pts.size() <= 1) return pts;
 	sort(pts.begin(), pts.end());
 	vector<P> h(pts.size() + 1);

@@ -10,7 +10,7 @@
 #pragma once
 
 struct RandHash {
-	using u64 = unsigned long long;
+	using u64 = ull;
 	static const u64 MOD = (1ULL << 61) - 1;
 	static u64 base() {
 		static const u64 B = mt19937_64(chrono::steady_clock::
@@ -40,9 +40,9 @@ struct RandHash {
 };
 
 struct DualHash {
-	static const long long M1 = 1e9 + 7, M2 = 998244353;
-	static const long long B1 = 131, B2 = 137;
-	vector<long long> h1, p1, h2, p2;
+	static const ll M1 = 1e9 + 7, M2 = 998244353;
+	static const ll B1 = 131, B2 = 137;
+	vector<ll> h1, p1, h2, p2;
 	DualHash(const string& s) {
 		int n = s.size();
 		h1.assign(n + 1, 0), p1.assign(n + 1, 1);
@@ -55,9 +55,9 @@ struct DualHash {
 			h2[i] = (h2[i - 1] * B2 + v) % M2;
 		}
 	}
-	long long get(int l, int r) const { // 0-indexed [l, r]
-		long long a = (h1[r+1] - h1[l]*p1[r-l+1]%M1 + M1) % M1;
-		long long b = (h2[r+1] - h2[l]*p2[r-l+1]%M2 + M2) % M2;
+	ll get(int l, int r) const { // 0-indexed [l, r]
+		ll a = (h1[r+1] - h1[l]*p1[r-l+1]%M1 + M1) % M1;
+		ll b = (h2[r+1] - h2[l]*p2[r-l+1]%M2 + M2) % M2;
 		return a * M2 + b;
 	}
 };

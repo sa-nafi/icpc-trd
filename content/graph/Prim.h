@@ -3,21 +3,21 @@
  * Description: Prim's Minimum Spanning Tree (or Forest if
  * disconnected). 1-indexed; adj[u] stores {v, weight}.
  * Check mst.size() == n-1 for connectivity.
- * Usage: long long cost = prim(n, adj, mst);
+ * Usage: ll cost = prim(n, adj, mst);
  * Time: O((V + E) \log V)
  */
 #pragma once
 
-long long prim(int n,
-		vector<vector<pair<int, long long>>>& adj,
+ll prim(int n,
+		vector<vector<pair<int, ll>>>& adj,
 		vector<pair<int, int>>& mst) {
-	using P = pair<long long, int>;
-	const long long INF = 4e18;
+	using P = pair<ll, int>;
+	const ll INF = 4e18;
 	vector<char> used(n + 1, 0);
-	vector<long long> minEdge(n + 1, INF);
+	vector<ll> minEdge(n + 1, INF);
 	vector<int> parent(n + 1, -1);
 	priority_queue<P, vector<P>, greater<P>> pq;
-	long long total = 0;
+	ll total = 0;
 	mst.clear();
 	for (int start = 1; start <= n; ++start) {
 		if (used[start]) continue;

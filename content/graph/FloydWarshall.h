@@ -8,8 +8,8 @@
  */
 #pragma once
 
-void floydWarshall(int n, vector<vector<long long>>& dis) {
-	const long long INF = 1e18;
+void floydWarshall(int n, vector<vector<ll>>& dis) {
+	const ll INF = 1e18;
 	for (int k = 1; k <= n; k++)
 		for (int i = 1; i <= n; i++)
 			for (int j = 1; j <= n; j++) {

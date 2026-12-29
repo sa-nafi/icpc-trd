@@ -9,9 +9,9 @@
  */
 #pragma once
 
-vector<long long> compress(vector<long long>& a,
+vector<ll> compress(vector<ll>& a,
 		int base = 0) {
-	vector<long long> v = a;
+	vector<ll> v = a;
 	sort(v.begin(), v.end());
 	v.erase(unique(v.begin(), v.end()), v.end());
 	for (auto& x : a)
@@ -19,7 +19,7 @@ vector<long long> compress(vector<long long>& a,
 	return v;
 }
 
-int getId(const vector<long long>& v, long long x,
+int getId(const vector<ll>& v, ll x,
 		int base = 0) {
 	return lower_bound(v.begin(), v.end(), x) - v.begin() + base;
 }

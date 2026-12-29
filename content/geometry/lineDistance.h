@@ -5,7 +5,7 @@
 \begin{minipage}{75mm}
 Signed distance from point p to infinite line ab (+ on left,
 - on right from a->b; a==b gives NaN). Use fabs() for unsigned.
-Watch out for overflow on long long coordinates.
+Watch out for overflow on ll coordinates.
 \end{minipage}
 \begin{minipage}{15mm}
 \includegraphics[width=\textwidth]{content/geometry/lineDistance}

@@ -10,13 +10,13 @@
 #pragma once
 
 template<class F>
-pair<long long, long long> floydCycle(long long x0, F f) {
-	long long t = f(x0), h = f(f(x0));
+pair<ll, ll> floydCycle(ll x0, F f) {
+	ll t = f(x0), h = f(f(x0));
 	while (t != h) t = f(t), h = f(f(h));
-	long long mu = 0;
+	ll mu = 0;
 	h = x0;
 	while (t != h) t = f(t), h = f(h), mu++;
-	long long lam = 1;
+	ll lam = 1;
 	h = f(t);
 	while (t != h) h = f(h), lam++;
 	return {mu, lam};

@@ -10,9 +10,9 @@
 
 struct SegmentTree {
 	int n;
-	vector<long long> tree;
+	vector<ll> tree;
 	SegmentTree(int size) : n(size), tree(4 * n, 0) {}
-	void build(vector<long long>& arr, int node,
+	void build(vector<ll>& arr, int node,
 			int l, int r) {
 		if (l == r) tree[node] = arr[l];
 		else {
@@ -23,7 +23,7 @@ struct SegmentTree {
 		}
 	}
 	void update(int node, int l, int r, int idx,
-			long long value) {
+			ll value) {
 		if (l == r) tree[node] += value; // or = value
 		else {
 			int mid = (l + r) / 2;
@@ -32,7 +32,7 @@ struct SegmentTree {
 			tree[node] = tree[2*node] + tree[2*node+1];
 		}
 	}
-	long long query(int node, int l, int r, int ql, int qr) {
+	ll query(int node, int l, int r, int ql, int qr) {
 		if (qr < l || r < ql) return 0;
 		if (ql <= l && r <= qr) return tree[node];
 		int mid = (l + r) / 2;

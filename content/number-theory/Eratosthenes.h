@@ -11,7 +11,7 @@ vector<int> sieve(int n, vector<char>& isPrime) {
 	isPrime.assign(n + 1, 1);
 	if (n >= 0) isPrime[0] = 0;
 	if (n >= 1) isPrime[1] = 0;
-	for (int i = 2; (long long)i * i <= n; i++)
+	for (int i = 2; (ll)i * i <= n; i++)
 		if (isPrime[i])
 			for (int j = i * i; j <= n; j += i) isPrime[j] = 0;
 	vector<int> primes;

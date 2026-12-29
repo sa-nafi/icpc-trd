@@ -10,16 +10,16 @@
 
 #include "euclid.h"
 
-pair<long long, long long> crt(
-		const vector<long long>& a, const vector<long long>& m) {
-	long long r = 0, mod = 1;
+pair<ll, ll> crt(
+		const vector<ll>& a, const vector<ll>& m) {
+	ll r = 0, mod = 1;
 	for (int i = 0; i < (int)a.size(); i++) {
-		long long x, y, g = euclid(mod, m[i], x, y);
-		long long diff = (a[i] - r) % m[i];
+		ll x, y, g = euclid(mod, m[i], x, y);
+		ll diff = (a[i] - r) % m[i];
 		if (diff < 0) diff += m[i];
 		if (diff % g != 0) return {-1, -1};
-		long long m2 = m[i] / g, lcm = mod * m2;
-		long long step = (__int128)(diff / g) *
+		ll m2 = m[i] / g, lcm = mod * m2;
+		ll step = (__int128)(diff / g) *
 			((x % m2 + m2) % m2) % m2;
 		r = (r + (__int128)mod * step) % lcm;
 		mod = lcm;

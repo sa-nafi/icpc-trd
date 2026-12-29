@@ -11,11 +11,11 @@
 
 #include "Comb.h"
 
-long long lucas(long long n, long long r, long long p,
-		const vector<long long>& f,
-		const vector<long long>& invF) {
+ll lucas(ll n, ll r, ll p,
+		const vector<ll>& f,
+		const vector<ll>& invF) {
 	if (r < 0 || r > n) return 0;
-	long long ans = 1;
+	ll ans = 1;
 	while (n > 0 || r > 0) {
 		ans = ans * nCr(n % p, r % p, f, invF, p) % p;
 		n /= p, r /= p;

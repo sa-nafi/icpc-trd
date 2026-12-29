@@ -29,7 +29,7 @@ pair<vector<vector<int>>, vector<int>> buildLCA(int n,
 }
 
 int kthAnc(int u, int k, vector<vector<int>>& up) {
-	k = min<long long>(k, (1LL << up.size()) - 1);
+	k = min<ll>(k, (1LL << up.size()) - 1);
 	for (int i = 0; i < (int)up.size(); i++)
 		if ((k >> i) & 1) u = up[i][u];
 	return u;

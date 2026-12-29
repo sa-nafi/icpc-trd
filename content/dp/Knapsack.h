@@ -7,18 +7,18 @@
  */
 #pragma once
 
-long long knapsack01(int W, const vector<int>& w,
-		const vector<long long>& val) {
-	vector<long long> dp(W + 1, 0);
+ll knapsack01(int W, const vector<int>& w,
+		const vector<ll>& val) {
+	vector<ll> dp(W + 1, 0);
 	for (int i = 0; i < (int)w.size(); i++)
 		for (int j = W; j >= w[i]; j--)
 			dp[j] = max(dp[j], val[i] + dp[j - w[i]]);
 	return dp[W];
 }
 
-long long knapsackUnb(int W, const vector<int>& w,
-		const vector<long long>& val) {
-	vector<long long> dp(W + 1, 0);
+ll knapsackUnb(int W, const vector<int>& w,
+		const vector<ll>& val) {
+	vector<ll> dp(W + 1, 0);
 	for (int i = 0; i < (int)w.size(); i++)
 		for (int j = w[i]; j <= W; j++)
 			dp[j] = max(dp[j], val[i] + dp[j - w[i]]);

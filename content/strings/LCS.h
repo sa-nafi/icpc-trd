@@ -15,7 +15,7 @@ string longestCommonSubstring(const string& a,
 	int n = a.size(), m = b.size();
 	RandHash ha(a), hb(b);
 	auto check = [&](int len, int& pos) {
-		vector<unsigned long long> vals;
+		vector<ull> vals;
 		vals.reserve(max(0, n - len + 1));
 		for (int i = 0; i + len <= n; i++)
 			vals.push_back(ha.get(i, i + len - 1));

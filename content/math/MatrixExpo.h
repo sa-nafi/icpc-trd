@@ -8,12 +8,12 @@
  */
 #pragma once
 
-using Mat = vector<vector<long long>>;
+using Mat = vector<vector<ll>>;
 
 Mat matMul(const Mat& A, const Mat& B,
-		long long mod = 1000000007) {
+		ll mod = 1000000007) {
 	int r = A.size(), m = B.size(), c = B[0].size();
-	Mat C(r, vector<long long>(c, 0));
+	Mat C(r, vector<ll>(c, 0));
 	for (int i = 0; i < r; i++)
 		for (int k = 0; k < m; k++) if (A[i][k])
 			for (int j = 0; j < c; j++)
@@ -21,9 +21,9 @@ Mat matMul(const Mat& A, const Mat& B,
 	return C;
 }
 
-Mat matPow(Mat A, long long e, long long mod = 1000000007) {
+Mat matPow(Mat A, ll e, ll mod = 1000000007) {
 	int n = A.size();
-	Mat R(n, vector<long long>(n, 0));
+	Mat R(n, vector<ll>(n, 0));
 	for (int i = 0; i < n; i++) R[i][i] = 1 % mod;
 	while (e > 0) {
 		if (e & 1) R = matMul(R, A, mod);

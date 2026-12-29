@@ -7,11 +7,11 @@
  */
 #pragma once
 
-vector<long long> dijkstra(int n,
-		vector<vector<pair<int, long long>>>& adj, int src) {
-	using P = pair<long long, int>;
-	const long long INF = 4e18;
-	vector<long long> dis(n + 1, INF);
+vector<ll> dijkstra(int n,
+		vector<vector<pair<int, ll>>>& adj, int src) {
+	using P = pair<ll, int>;
+	const ll INF = 4e18;
+	vector<ll> dis(n + 1, INF);
 	priority_queue<P, vector<P>, greater<P>> pq;
 	dis[src] = 0;
 	pq.push({0, src});

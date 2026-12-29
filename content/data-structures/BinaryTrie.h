@@ -1,6 +1,6 @@
 /**
  * Author: Shariar Abdullah Nafi
- * Description: Bitwise Trie (B=30; use 60 and long long for 64-bit).
+ * Description: Bitwise Trie (B=30; use 60 and ll for 64-bit).
  * Use for max/min XOR, dynamic XOR with erase, or count (x XOR y) < k.
  * Usage: BinaryTrie bt; bt.insert(x); bt.maxXor(x); bt.erase(x);
  * Time: O(B) per operation

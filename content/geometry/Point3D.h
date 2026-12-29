@@ -1,7 +1,7 @@
 /**
  * Author: Shariar Abdullah Nafi
  * Source: KACTL (Ulf Lundstrom)
- * Description: 3D Point/Vector (use long long for exact dot/cross,
+ * Description: 3D Point/Vector (use ll for exact dot/cross,
  * double for unit()/normal()/rotate()).
  * Usage: Point3D<double> a(1, 0, 0), b(0, 1, 0); a.cross(b);
  * Time: O(1)

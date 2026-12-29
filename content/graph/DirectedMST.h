@@ -9,11 +9,11 @@
 
 #include "../data-structures/UnionFindRollback.h"
 
-struct DirEdge { int a, b; long long w; };
+struct DirEdge { int a, b; ll w; };
 struct Node { // lazy skew heap node
 	DirEdge key;
 	Node *l = 0, *r = 0;
-	long long delta = 0;
+	ll delta = 0;
 	void prop() {
 		key.w += delta;
 		if (l) l->delta += delta;
@@ -31,13 +31,13 @@ Node* merge(Node* a, Node* b) {
 }
 void pop(Node*& a) { a->prop(); a = merge(a->l, a->r); }
 
-pair<long long, vector<int>> dmst(int n, int r,
+pair<ll, vector<int>> dmst(int n, int r,
 		vector<DirEdge>& g) {
 	RollbackUF uf(n + 1);
 	vector<Node*> heap(n + 1);
 	for (DirEdge e : g)
 		heap[e.b] = merge(heap[e.b], new Node{e});
-	long long res = 0;
+	ll res = 0;
 	vector<int> seen(n + 1, -1), path(n + 1), par(n + 1, -1);
 	seen[r] = r;
 	vector<DirEdge> Q(n + 1), in(n + 1, {-1, -1, 0});

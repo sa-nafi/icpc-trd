@@ -3,7 +3,7 @@
  * Source: Neal Wu / Codeforces splitmix64
  * Description: Anti-hack hash table using gp\_hash\_table and
  * splitmix64. Use find(k) != end() (no count() method).
- * Usage: hash_map<long long, int> mp;
+ * Usage: hash_map<ll, int> mp;
  * Time: O(1) expected
  */
 #pragma once

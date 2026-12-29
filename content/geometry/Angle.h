@@ -24,8 +24,8 @@ struct Angle {
 };
 
 bool operator<(Angle a, Angle b) {
-	return make_tuple(a.t, a.half(), a.y * (long long)b.x) <
-	       make_tuple(b.t, b.half(), a.x * (long long)b.y);
+	return make_tuple(a.t, a.half(), a.y * (ll)b.x) <
+	       make_tuple(b.t, b.half(), a.x * (ll)b.y);
 }
 
 pair<Angle, Angle> segmentAngles(Angle a, Angle b) {

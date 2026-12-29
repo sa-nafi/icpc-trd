@@ -26,7 +26,7 @@ void bitsetGuide() {
 	bool any1 = b.any();     // true if >= 1 bit is set
 	bool all0 = b.none();    // true if NO bit is set
 	bool all1 = b.all();     // true if ALL bits are set
-	unsigned long long v = b.to_ullong(); // to integer
+	ull v = b.to_ullong(); // to integer
 	string s = b.to_string();             // to "01..." string
 	// Iterate set bits in O(M/64 + ones) (GCC extension):
 	for (int i = b._Find_first(); i < (int)b.size();

@@ -8,9 +8,9 @@
  */
 #pragma once
 
-long long minCoins(const vector<int>& coins, int sum) {
-	const long long INF = 4e18;
-	vector<long long> dp(sum + 1, INF);
+ll minCoins(const vector<int>& coins, int sum) {
+	const ll INF = 4e18;
+	vector<ll> dp(sum + 1, INF);
 	dp[0] = 0;
 	for (int c : coins)
 		for (int j = c; j <= sum; j++)
@@ -18,9 +18,9 @@ long long minCoins(const vector<int>& coins, int sum) {
 	return dp[sum] >= INF ? -1 : dp[sum];
 }
 
-long long coinWays(const vector<int>& coins, int sum,
-		long long mod = 1000000007) {
-	vector<long long> dp(sum + 1, 0);
+ll coinWays(const vector<int>& coins, int sum,
+		ll mod = 1000000007) {
+	vector<ll> dp(sum + 1, 0);
 	dp[0] = 1;
 	for (int c : coins)
 		for (int j = c; j <= sum; j++)

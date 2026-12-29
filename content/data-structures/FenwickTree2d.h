@@ -10,27 +10,27 @@
 
 struct FenwickTree2D {
 	int n, m;
-	vector<vector<long long>> bit;
+	vector<vector<ll>> bit;
 
 	FenwickTree2D(int rows, int cols)
 		: n(rows), m(cols),
-			bit(n + 1, vector<long long>(m + 1, 0)) {}
+			bit(n + 1, vector<ll>(m + 1, 0)) {}
 
-	void update(int r, int c, long long value) { // 1-based
+	void update(int r, int c, ll value) { // 1-based
 		for (int i = r; i <= n; i += i & -i)
 			for (int j = c; j <= m; j += j & -j)
 				bit[i][j] += value;
 	}
 
-	long long query(int r, int c) { // sum [1..r][1..c]
-		long long sum = 0;
+	ll query(int r, int c) { // sum [1..r][1..c]
+		ll sum = 0;
 		for (int i = r; i > 0; i -= i & -i)
 			for (int j = c; j > 0; j -= j & -j)
 				sum += bit[i][j];
 		return sum;
 	}
 
-	long long rangeQuery(int r1, int c1, int r2, int c2) {
+	ll rangeQuery(int r1, int c1, int r2, int c2) {
 		return query(r2, c2) - query(r1 - 1, c2)
 			- query(r2, c1 - 1) + query(r1 - 1, c1 - 1);
 	}

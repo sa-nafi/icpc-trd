@@ -15,15 +15,15 @@ int josephus(int n, int k) {
 	return res;
 }
 
-long long josephusFast(long long n, long long k) {
+ll josephusFast(ll n, ll k) {
 	if (n <= 1) return 0;
 	if (k == 1) return n - 1;
 	if (k > n) {
-		long long res = 0;
-		for (long long i = 2; i <= n; i++) res = (res + k) % i;
+		ll res = 0;
+		for (ll i = 2; i <= n; i++) res = (res + k) % i;
 		return res;
 	}
-	long long res = josephusFast(n - n / k, k) - n % k;
+	ll res = josephusFast(n - n / k, k) - n % k;
 	if (res < 0) res += n;
 	else res += res / (k - 1);
 	return res;

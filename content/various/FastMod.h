@@ -10,7 +10,7 @@
 #pragma once
 
 struct FastMod {
-	using u64 = unsigned long long;
+	using u64 = ull;
 	u64 b, m;
 	FastMod(u64 b) : b(b), m(-1ULL / b) {}
 	u64 reduce(u64 a) const { // a % b + (0 or b)

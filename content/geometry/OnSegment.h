@@ -3,7 +3,7 @@
  * Source: KACTL (Victor Lecomte, chilli)
  * Description: Exact integer check if p lies on segment s-e
  * (inclusive). Use segDist(s,e,p) <= 1e-9 for Point<double>.
- * Usage: bool ok = onSegment(s, e, p); // Point<long long>
+ * Usage: bool ok = onSegment(s, e, p); // Point<ll>
  * Time: O(1)
  */
 #pragma once

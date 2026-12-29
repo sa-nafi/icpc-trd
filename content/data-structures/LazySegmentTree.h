@@ -10,10 +10,10 @@
 
 struct SegmentTreeLazy {
 	int n;
-	vector<long long> tree, lazy;
+	vector<ll> tree, lazy;
 	SegmentTreeLazy(int size) : n(size),
 			tree(4*n, 0), lazy(4*n, 0) {}
-	void build(vector<long long>& arr, int node, int l, int r) {
+	void build(vector<ll>& arr, int node, int l, int r) {
 		if (l == r) tree[node] = arr[l];
 		else {
 			int mid = (l+r)/2;
@@ -33,7 +33,7 @@ struct SegmentTreeLazy {
 		}
 	}
 	void update(int node, int l, int r, int ql, int qr,
-			long long val) {
+			ll val) {
 		propagate(node, l, r);
 		if (qr < l || r < ql) return;
 		if (ql <= l && r <= qr) {
@@ -46,7 +46,7 @@ struct SegmentTreeLazy {
 		update(2*node+1, mid+1, r, ql, qr, val);
 		tree[node] = tree[2*node] + tree[2*node+1];
 	}
-	long long query(int node, int l, int r, int ql, int qr) {
+	ll query(int node, int l, int r, int ql, int qr) {
 		propagate(node, l, r);
 		if (qr < l || r < ql) return 0;
 		if (ql <= l && r <= qr) return tree[node];

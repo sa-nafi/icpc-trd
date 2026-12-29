@@ -10,26 +10,26 @@
 
 #include "Comb.h"
 
-long long starsBarsNonNeg(int n, int k,
-		const vector<long long>& f,
-		const vector<long long>& invF, long long p) {
+ll starsBarsNonNeg(int n, int k,
+		const vector<ll>& f,
+		const vector<ll>& invF, ll p) {
 	if (n == 0 && k == 0) return 1;
 	if (n < 0 || k <= 0) return 0;
 	return nCr(n + k - 1, k - 1, f, invF, p);
 }
 
-long long starsBarsPos(int n, int k,
-		const vector<long long>& f,
-		const vector<long long>& invF, long long p) {
+ll starsBarsPos(int n, int k,
+		const vector<ll>& f,
+		const vector<ll>& invF, ll p) {
 	return starsBarsNonNeg(n - k, k, f, invF, p);
 }
 
-long long starsBarsUpper(int n, int k, int U,
-		const vector<long long>& f,
-		const vector<long long>& invF, long long p) {
-	long long ans = 0;
+ll starsBarsUpper(int n, int k, int U,
+		const vector<ll>& f,
+		const vector<ll>& invF, ll p) {
+	ll ans = 0;
 	for (int j = 0; j <= k && 1LL * j * (U + 1) <= n; j++) {
-		long long ways = nCr(k, j, f, invF, p) *
+		ll ways = nCr(k, j, f, invF, p) *
 			starsBarsNonNeg(n - j * (U + 1), k, f, invF, p) % p;
 		ans = (ans + (j & 1 ? p - ways : ways)) % p;
 	}

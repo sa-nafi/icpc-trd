@@ -10,22 +10,22 @@
 
 struct XorBasis {
 	static const int B = 60;
-	long long b[B]{};
+	ll b[B]{};
 	int rk = 0;
 
-	bool add(long long x) {
+	bool add(ll x) {
 		for (int i = B - 1; i >= 0; i--) if ((x >> i) & 1) {
 			if (!b[i]) { b[i] = x; rk++; return true; }
 			x ^= b[i];
 		}
 		return false;
 	}
-	bool can(long long x) const {
+	bool can(ll x) const {
 		for (int i = B - 1; i >= 0; i--)
 			if ((x >> i) & 1) x ^= b[i];
 		return x == 0;
 	}
-	long long maxXor(long long ans = 0) const {
+	ll maxXor(ll ans = 0) const {
 		for (int i = B - 1; i >= 0; i--)
 			ans = max(ans, ans ^ b[i]);
 		return ans;

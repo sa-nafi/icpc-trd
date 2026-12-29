@@ -12,22 +12,22 @@
 #include "euclid.h"
 
 struct Mod {
-	static inline long long mod = 1000000007;
-	long long x;
-	Mod(long long y = 0) : Mod(y % mod + mod, 0) {}
-	Mod(long long y, int) : x(y < mod ? y : y - mod) {}
+	static inline ll mod = 1000000007;
+	ll x;
+	Mod(ll y = 0) : Mod(y % mod + mod, 0) {}
+	Mod(ll y, int) : x(y < mod ? y : y - mod) {}
 	Mod operator+(Mod b) const { return {x + b.x, 0}; }
 	Mod operator-(Mod b) const { return {x - b.x + mod, 0}; }
 	Mod operator*(Mod b) const {
-		return {(long long)((__int128)x * b.x % mod), 0};
+		return {(ll)((__int128)x * b.x % mod), 0};
 	}
 	Mod operator/(Mod b) const { return *this * invert(b); }
 	Mod invert(Mod a) const {
-		long long rx, ry, g = euclid(a.x, mod, rx, ry);
+		ll rx, ry, g = euclid(a.x, mod, rx, ry);
 		assert(g == 1);
 		return rx;
 	}
-	Mod operator^(long long e) const {
+	Mod operator^(ll e) const {
 		Mod r(1), b = *this;
 		for (; e > 0; e >>= 1, b = b * b)
 			if (e & 1) r = r * b;

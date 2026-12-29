@@ -9,31 +9,31 @@
  */
 #pragma once
 
-long long countNotDiv(long long n,
-		const vector<long long>& a) {
+ll countNotDiv(ll n,
+		const vector<ll>& a) {
 	int k = (int)a.size();
-	long long ans = 0;
+	ll ans = 0;
 	for (int mask = 0; mask < (1 << k); mask++) {
 		__int128 l = 1;
 		bool ok = true;
 		for (int i = 0; i < k; i++) if ((mask >> i) & 1) {
 			if (a[i] <= 0) { ok = false; break; }
-			l = l / gcd((long long)l, a[i]) * a[i];
+			l = l / gcd((ll)l, a[i]) * a[i];
 			if (l > n) { ok = false; break; }
 		}
 		if (!ok) continue;
-		long long term = n / (long long)l;
+		ll term = n / (ll)l;
 		ans += (__builtin_popcount(mask) & 1) ? -term : term;
 	}
 	return ans;
 }
 
-long long derangements(int n, long long p) {
+ll derangements(int n, ll p) {
 	if (n == 0) return 1 % p;
 	if (n == 1) return 0;
-	long long d0 = 1, d1 = 0;
+	ll d0 = 1, d1 = 0;
 	for (int i = 2; i <= n; i++) {
-		long long d2 = (i - 1) * ((d0 + d1) % p) % p;
+		ll d2 = (i - 1) * ((d0 + d1) % p) % p;
 		d0 = d1, d1 = d2;
 	}
 	return d1;

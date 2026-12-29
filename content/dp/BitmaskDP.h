@@ -8,12 +8,12 @@
  */
 #pragma once
 
-long long tsp(const vector<vector<long long>>& cost) {
+ll tsp(const vector<vector<ll>>& cost) {
 	int n = cost.size(), full = (1 << n) - 1;
 	if (n == 0) return 0;
-	const long long INF = 4e18;
-	vector<vector<long long>> dp(1 << n,
-		vector<long long>(n, INF));
+	const ll INF = 4e18;
+	vector<vector<ll>> dp(1 << n,
+		vector<ll>(n, INF));
 	dp[1][0] = 0;
 	for (int m = 1; m <= full; m++) {
 		for (int u = 0; u < n; u++) if (dp[m][u] < INF) {
@@ -26,7 +26,7 @@ long long tsp(const vector<vector<long long>>& cost) {
 	return *min_element(dp[full].begin(), dp[full].end());
 }
 
-vector<long long> sosDP(vector<long long> a, int B) {
+vector<ll> sosDP(vector<ll> a, int B) {
 	for (int b = 0; b < B; b++)
 		for (int m = 0; m < (1 << B); m++)
 			if ((m >> b) & 1) a[m] += a[m ^ (1 << b)];

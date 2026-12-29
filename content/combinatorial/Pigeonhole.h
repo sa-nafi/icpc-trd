@@ -10,10 +10,10 @@
 #pragma once
 
 pair<int, int> zeroModSubarray(int n,
-		const vector<long long>& a) {
+		const vector<ll>& a) {
 	vector<int> seen(n, -1);
 	seen[0] = 0;
-	long long sum = 0;
+	ll sum = 0;
 	for (int i = 1; i <= n; i++) {
 		sum = (sum + a[i] % n + n) % n;
 		if (seen[sum] != -1) return {seen[sum] + 1, i};

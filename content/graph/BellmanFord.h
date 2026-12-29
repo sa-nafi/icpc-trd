@@ -8,10 +8,10 @@
  */
 #pragma once
 
-vector<long long> bellmanFord(int n,
-		vector<vector<pair<int, long long>>>& adj, int src) {
-	const long long INF = 1e18;
-	vector<long long> dis(n + 1, INF);
+vector<ll> bellmanFord(int n,
+		vector<vector<pair<int, ll>>>& adj, int src) {
+	const ll INF = 1e18;
+	vector<ll> dis(n + 1, INF);
 	dis[src] = 0;
 	for (int i = 0; i < n - 1; i++) {
 		bool updated = false;

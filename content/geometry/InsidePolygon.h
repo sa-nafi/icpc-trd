@@ -2,7 +2,7 @@
  * Author: Shariar Abdullah Nafi
  * Source: KACTL (Victor Lecomte, chilli)
  * Description: Point-in-polygon check (works for concave polygons).
- * strict=true returns false on boundary; watch long long overflow.
+ * strict=true returns false on boundary; watch ll overflow.
  * Usage: bool in = inPolygon(poly, q, true);
  * Time: O(n)
  */

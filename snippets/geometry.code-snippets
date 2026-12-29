@@ -19,8 +19,8 @@
       "};",
       "",
       "bool operator<(Angle a, Angle b) {",
-      "\treturn make_tuple(a.t, a.half(), a.y * (long long)b.x) <",
-      "\t       make_tuple(b.t, b.half(), a.x * (long long)b.y);",
+      "\treturn make_tuple(a.t, a.half(), a.y * (ll)b.x) <",
+      "\t       make_tuple(b.t, b.half(), a.x * (ll)b.y);",
       "}",
       "",
       "pair<Angle, Angle> segmentAngles(Angle a, Angle b) {",
@@ -142,16 +142,16 @@
       "#include <cassert>",
       "// requires: Point.h",
       "",
-      "pair<Point<long long>, Point<long long>> closest(",
-      "\t\tvector<Point<long long>> v) {",
-      "\tusing P = Point<long long>;",
+      "pair<Point<ll>, Point<ll>> closest(",
+      "\t\tvector<Point<ll>> v) {",
+      "\tusing P = Point<ll>;",
       "\tassert(v.size() > 1);",
       "\tset<P> S;",
       "\tsort(v.begin(), v.end(), [](P a, P b) { return a.y < b.y; });",
-      "\tpair<long long, pair<P, P>> ret{LLONG_MAX, {P(), P()}};",
+      "\tpair<ll, pair<P, P>> ret{LLONG_MAX, {P(), P()}};",
       "\tint j = 0;",
       "\tfor (P p : v) {",
-      "\t\tP d{1 + (long long)sqrt(ret.first), 0};",
+      "\t\tP d{1 + (ll)sqrt(ret.first), 0};",
       "\t\twhile (v[j].y <= p.y - d.x) S.erase(v[j++]);",
       "\t\tauto lo = S.lower_bound(p - d), hi = S.upper_bound(p + d);",
       "\t\tfor (; lo != hi; ++lo)",
@@ -161,7 +161,7 @@
       "\treturn ret.second;",
       "}"
     ],
-    "description": "Finds the closest pair of integer points (|x|, |y| <= 10^9 so dist2 fits in long long; n >= 2). Time: O(n log n). Usage: auto [p, q] = closest(pts); // Point<long long>"
+    "description": "Finds the closest pair of integer points (|x|, |y| <= 10^9 so dist2 fits in ll; n >= 2). Time: O(n log n). Usage: auto [p, q] = closest(pts); // Point<ll>"
   },
   "ConvexHull": {
     "scope": "cpp",
@@ -169,9 +169,9 @@
     "body": [
       "// requires: Point.h",
       "",
-      "vector<Point<long long>> convexHull(",
-      "\t\tvector<Point<long long>> pts) {",
-      "\tusing P = Point<long long>;",
+      "vector<Point<ll>> convexHull(",
+      "\t\tvector<Point<ll>> pts) {",
+      "\tusing P = Point<ll>;",
       "\tif (pts.size() <= 1) return pts;",
       "\tsort(pts.begin(), pts.end());",
       "\tvector<P> h(pts.size() + 1);",
@@ -185,7 +185,7 @@
       "\treturn {h.begin(), h.begin() + t - (t == 2 && h[0] == h[1])};",
       "}"
     ],
-    "description": "Convex hull (Andrew's monotone chain). Returns hull vertices in CCW order starting at the smallest (x, y) point. Collinear edge points and duplicates are dropped; 0/1 distinct points return 0/1 vertex, all-collinear returns 2 endpoints. Time: O(n log n). Usage: auto hull = convexHull(pts); // Point<long long>"
+    "description": "Convex hull (Andrew's monotone chain). Returns hull vertices in CCW order starting at the smallest (x, y) point. Collinear edge points and duplicates are dropped; 0/1 distinct points return 0/1 vertex, all-collinear returns 2 endpoints. Time: O(n log n). Usage: auto hull = convexHull(pts); // Point<ll>"
   },
   "InsidePolygon": {
     "scope": "cpp",
@@ -208,7 +208,7 @@
       "\treturn cnt;",
       "}"
     ],
-    "description": "Point-in-polygon check (works for concave polygons). strict=true returns false on boundary; watch long long overflow. Time: O(n). Usage: bool in = inPolygon(poly, q, true);"
+    "description": "Point-in-polygon check (works for concave polygons). strict=true returns false on boundary; watch ll overflow. Time: O(n). Usage: bool in = inPolygon(poly, q, true);"
   },
   "LineHullIntersection": {
     "scope": "cpp",
@@ -304,7 +304,7 @@
       "\treturn p.cross(s, e) == 0 && (s - p).dot(e - p) <= 0;",
       "}"
     ],
-    "description": "Exact integer check if p lies on segment s-e (inclusive). Use segDist(s,e,p) <= 1e-9 for Point<double>. Time: O(1). Usage: bool ok = onSegment(s, e, p); // Point<long long>"
+    "description": "Exact integer check if p lies on segment s-e (inclusive). Use segDist(s,e,p) <= 1e-9 for Point<double>. Time: O(1). Usage: bool ok = onSegment(s, e, p); // Point<ll>"
   },
   "Point": {
     "scope": "cpp",
@@ -339,7 +339,7 @@
       "\t}",
       "};"
     ],
-    "description": "2D Point/Vector. Use Point<long long> for exact ops (cross, dot, area), Point<double> for dist/rotate/unit. Time: O(1). Usage: Point<long long> a(1, 2), b(3, 4); a.cross(b);"
+    "description": "2D Point/Vector. Use Point<ll> for exact ops (cross, dot, area), Point<double> for dist/rotate/unit. Time: O(1). Usage: Point<ll> a(1, 2), b(3, 4); a.cross(b);"
   },
   "Point3D": {
     "scope": "cpp",
@@ -378,7 +378,7 @@
       "\t}",
       "};"
     ],
-    "description": "3D Point/Vector (use long long for exact dot/cross, double for unit()/normal()/rotate()). Time: O(1). Usage: Point3D<double> a(1, 0, 0), b(0, 1, 0); a.cross(b);"
+    "description": "3D Point/Vector (use ll for exact dot/cross, double for unit()/normal()/rotate()). Time: O(1). Usage: Point3D<double> a(1, 0, 0), b(0, 1, 0); a.cross(b);"
   },
   "PointInsideHull": {
     "scope": "cpp",
@@ -387,9 +387,9 @@
       "// requires: Point.h",
       "// requires: OnSegment.h",
       "",
-      "bool inHull(const vector<Point<long long>>& l,",
-      "\t\tPoint<long long> p, bool strict = true) {",
-      "\tusing P = Point<long long>;",
+      "bool inHull(const vector<Point<ll>>& l,",
+      "\t\tPoint<ll> p, bool strict = true) {",
+      "\tusing P = Point<ll>;",
       "\tint a = 1, b = (int)l.size() - 1, r = !strict;",
       "\tif (l.size() < 3)",
       "\t\treturn r && !l.empty() && onSegment(l[0], l.back(), p);",
@@ -403,7 +403,7 @@
       "\treturn sgn(l[a].cross(l[b], p)) < r;",
       "}"
     ],
-    "description": "Checks if p lies inside convex polygon l (CCW, no collinear points, e.g. output of convexHull). strict=true excludes the boundary. Fans triangles from l[0] + binary search. Time: O(log n). Usage: bool in = inHull(hull, p); // Point<long long>"
+    "description": "Checks if p lies inside convex polygon l (CCW, no collinear points, e.g. output of convexHull). strict=true excludes the boundary. Fans triangles from l[0] + binary search. Time: O(log n). Usage: bool in = inHull(hull, p); // Point<ll>"
   },
   "PolygonArea": {
     "scope": "cpp",
@@ -419,7 +419,7 @@
       "\treturn a;",
       "}"
     ],
-    "description": "Twice the signed area of polygon (CCW +, CW -). Use Point<long long> to stay exact (area = abs(a2) / 2.0). Time: O(n). Usage: long long a2 = llabs(polygonArea2(poly));"
+    "description": "Twice the signed area of polygon (CCW +, CW -). Use Point<ll> to stay exact (area = abs(a2) / 2.0). Time: O(n). Usage: ll a2 = llabs(polygonArea2(poly));"
   },
   "PolygonCenter": {
     "scope": "cpp",
@@ -546,7 +546,7 @@
       "\treturn (double)(b - a).cross(p - a) / (b - a).dist();",
       "}"
     ],
-    "description": "Signed distance from point p to infinite line ab (+ on left, - on right from a->b; a==b gives NaN). Use fabs() for unsigned. Watch out for overflow on long long coordinates. Time: O(1). Usage: double d = fabs(lineDist(a, b, p));"
+    "description": "Signed distance from point p to infinite line ab (+ on left, - on right from a->b; a==b gives NaN). Use fabs() for unsigned. Watch out for overflow on ll coordinates. Time: O(1). Usage: double d = fabs(lineDist(a, b, p));"
   },
   "lineIntersection": {
     "scope": "cpp",

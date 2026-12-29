@@ -1,9 +1,9 @@
 /**
  * Author: Shariar Abdullah Nafi
  * Source: KACTL (Ulf Lundstrom)
- * Description: 2D Point/Vector. Use Point<long long> for exact ops
+ * Description: 2D Point/Vector. Use Point<ll> for exact ops
  * (cross, dot, area), Point<double> for dist/rotate/unit.
- * Usage: Point<long long> a(1, 2), b(3, 4); a.cross(b);
+ * Usage: Point<ll> a(1, 2), b(3, 4); a.cross(b);
  * Time: O(1)
  */
 #pragma once

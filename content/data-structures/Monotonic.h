@@ -9,7 +9,7 @@
 #pragma once
 
 pair<vector<int>, vector<int>> nearestSmaller(
-		const vector<long long>& a) {
+		const vector<ll>& a) {
 	int n = a.size();
 	vector<int> L(n, -1), R(n, n), st;
 	for (int i = 0; i < n; i++) {
@@ -23,17 +23,17 @@ pair<vector<int>, vector<int>> nearestSmaller(
 	return {L, R};
 }
 
-long long maxHistogram(const vector<long long>& h) {
+ll maxHistogram(const vector<ll>& h) {
 	auto [L, R] = nearestSmaller(h);
-	long long ans = 0;
+	ll ans = 0;
 	for (int i = 0; i < (int)h.size(); i++)
 		ans = max(ans, h[i] * (R[i] - L[i] - 1));
 	return ans;
 }
 
-vector<long long> slidingMin(const vector<long long>& a,
+vector<ll> slidingMin(const vector<ll>& a,
 		int k) {
-	vector<long long> res;
+	vector<ll> res;
 	deque<int> dq;
 	for (int i = 0; i < (int)a.size(); i++) {
 		while (!dq.empty() && a[dq.back()] >= a[i]) dq.pop_back();

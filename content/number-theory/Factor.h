@@ -10,8 +10,8 @@
 
 #include "MillerRabin.h"
 
-unsigned long long pollard(unsigned long long n) {
-	using u64 = unsigned long long;
+ull pollard(ull n) {
+	using u64 = ull;
 	u64 x = 0, y = 0, t = 30, prd = 2, i = 1, q;
 	auto f = [&](u64 z) { return mulMod(z, z, n) + i; };
 	while (t++ % 40 || gcd(prd, n) == 1) {
@@ -23,7 +23,7 @@ unsigned long long pollard(unsigned long long n) {
 	return gcd(prd, n);
 }
 
-vector<unsigned long long> factor(unsigned long long n) {
+vector<ull> factor(ull n) {
 	if (n <= 1) return {};
 	if (isPrime(n)) return {n};
 	auto x = pollard(n);

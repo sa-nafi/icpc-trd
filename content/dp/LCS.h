@@ -26,9 +26,9 @@ string lcsStr(const string& a, const string& b) {
 	return res;
 }
 
-long long countSubseq(const string& s, const string& p) {
+ll countSubseq(const string& s, const string& p) {
 	int m = p.size();
-	vector<long long> dp(m + 1, 0);
+	vector<ll> dp(m + 1, 0);
 	dp[0] = 1;
 	for (char c : s)
 		for (int j = m; j >= 1; j--)

@@ -2,8 +2,8 @@
  * Author: Shariar Abdullah Nafi
  * Source: KACTL (Ulf Lundstrom)
  * Description: Twice the signed area of polygon (CCW +, CW -).
- * Use Point<long long> to stay exact (area = abs(a2) / 2.0).
- * Usage: long long a2 = llabs(polygonArea2(poly));
+ * Use Point<ll> to stay exact (area = abs(a2) / 2.0).
+ * Usage: ll a2 = llabs(polygonArea2(poly));
  * Time: O(n)
  */
 #pragma once

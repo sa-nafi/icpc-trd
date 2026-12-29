@@ -9,13 +9,13 @@
  */
 #pragma once
 
-long long legendrePow(long long n, long long p) {
-	long long ans = 0;
+ll legendrePow(ll n, ll p) {
+	ll ans = 0;
 	while (n > 0) n /= p, ans += n;
 	return ans;
 }
 
-long long combPrimePow(long long n, long long r, long long p) {
+ll combPrimePow(ll n, ll r, ll p) {
 	if (r < 0 || r > n) return 0;
 	return legendrePow(n, p) - legendrePow(r, p) -
 		legendrePow(n - r, p);

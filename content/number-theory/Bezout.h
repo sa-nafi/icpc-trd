@@ -10,15 +10,15 @@
 
 #include "euclid.h"
 
-pair<long long, pair<long long, long long>> bezout(
-		long long a, long long b) {
+pair<ll, pair<ll, ll>> bezout(
+		ll a, ll b) {
 	if (a == 0 && b == 0) return {0, {0, 0}};
-	long long x, y, g = euclid(llabs(a), llabs(b), x, y);
+	ll x, y, g = euclid(llabs(a), llabs(b), x, y);
 	if (a < 0) x = -x;
 	if (b < 0) y = -y;
 	if (b != 0) {
-		long long step = llabs(b) / g;
-		long long nx = (x % step + step) % step;
+		ll step = llabs(b) / g;
+		ll nx = (x % step + step) % step;
 		y -= ((nx - x) / (b / g)) * (a / g);
 		x = nx;
 	}

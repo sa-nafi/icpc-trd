@@ -17,9 +17,9 @@ bool hasSubsetSum(const vector<int>& a, int sum) {
 	return dp[sum];
 }
 
-long long countSubsetSum(const vector<int>& a, int sum) {
+ll countSubsetSum(const vector<int>& a, int sum) {
 	if (sum < 0) return 0;
-	vector<long long> dp(sum + 1, 0);
+	vector<ll> dp(sum + 1, 0);
 	dp[0] = 1;
 	for (int x : a)
 		for (int j = sum; j >= x; j--) dp[j] += dp[j - x];
@@ -38,7 +38,7 @@ int minSubsetDiff(const vector<int>& a) {
 	return best;
 }
 
-long long countSubsetDiff(const vector<int>& a, int diff) {
+ll countSubsetDiff(const vector<int>& a, int diff) {
 	int tot = accumulate(a.begin(), a.end(), 0);
 	if (abs(diff) > tot || (diff + tot) % 2 != 0) return 0;
 	return countSubsetSum(a, (diff + tot) / 2);

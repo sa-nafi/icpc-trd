@@ -4,21 +4,21 @@
  * on [l, r] (flip '>' to '<' and '<' to '>' for max). Use for
  * convex/concave cost, geometry min-distance, or single-peak
  * optimization. ternReal runs 100 iterations (avoids eps bugs).
- * Usage: long long x = ternInt(0, n-1, f); ternReal(l, r, f);
+ * Usage: ll x = ternInt(0, n-1, f); ternReal(l, r, f);
  * Time: O(\log(r - l))
  */
 #pragma once
 
 template<class F>
-long long ternInt(long long l, long long r, F f) {
+ll ternInt(ll l, ll r, F f) {
 	while (r - l >= 3) {
-		long long m1 = l + (r - l) / 3;
-		long long m2 = r - (r - l) / 3;
+		ll m1 = l + (r - l) / 3;
+		ll m2 = r - (r - l) / 3;
 		if (f(m1) > f(m2)) l = m1; // '<' for max
 		else r = m2;
 	}
-	long long best = l;
-	for (long long i = l + 1; i <= r; i++)
+	ll best = l;
+	for (ll i = l + 1; i <= r; i++)
 		if (f(i) < f(best)) best = i; // '>' for max
 	return best;
 }

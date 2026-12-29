@@ -2,7 +2,7 @@
  * Author: Shariar Abdullah Nafi
  * Source: KACTL (Ulf Lundstrom)
  * Description: Fixed-size $N\times N$ square matrix ops.
- * Usage: Matrix<long long, 3> A; A.d = {{{{...}}}};
+ * Usage: Matrix<ll, 3> A; A.d = {{{{...}}}};
  * vec = (A ^ p) * vec;
  * Time: O(N^3 \log p)
  */
@@ -28,7 +28,7 @@ template<class T, int N> struct Matrix {
 				ret[i] += d[i][j] * vec[j];
 		return ret;
 	}
-	M operator^(long long p) const {
+	M operator^(ll p) const {
 		assert(p >= 0);
 		M a, b(*this);
 		for (int i = 0; i < N; i++) a.d[i][i] = 1;

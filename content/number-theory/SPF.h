@@ -10,7 +10,7 @@
 vector<int> buildSPF(int n) {
 	vector<int> spf(n + 1);
 	iota(spf.begin(), spf.end(), 0);
-	for (int i = 2; (long long)i * i <= n; i++)
+	for (int i = 2; (ll)i * i <= n; i++)
 		if (spf[i] == i)
 			for (int j = i * i; j <= n; j += i)
 				if (spf[j] == j) spf[j] = i;
